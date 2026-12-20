@@ -1,0 +1,30 @@
+# Secrets — kabhi commit mat karo
+.env
+bridge/.env
+*.env
+!.env.example
+!bridge/.env.example
+
+# Uploaded / incoming photos
+uploads/
+bridge/incoming/
+incoming/
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (agar aage backend add ho)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

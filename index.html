@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Photo Delivery — Live Camera FTP</title>
+  <meta name="description" content="QR scan, selfie match, sirf apni wedding photos download. Camera se live FTP upload laptop bridge ke through." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand"><span class="brand-mark">◉</span> Wedding Photo Delivery</div>
+      <div class="nav-links">
+        <button class="tab-btn active" data-tab="photographer" type="button">Photographer</button>
+        <button class="tab-btn" data-tab="guest" type="button">Guest</button>
+      </div>
+    </nav>
+    <div class="hero-inner">
+      <p class="eyebrow">QR · Selfie · AI Match · Live Camera FTP</p>
+      <h1>Shaadi ki photos,<br />har guest ko sirf apni.</h1>
+      <p class="hero-sub">
+        Photographer camera se click kare, photo Wi-Fi/FTP se laptop bridge hote hue
+        website gallery me aaye. Guest venue pe QR scan kare, selfie le,
+        aur sirf apni photos website se download kare.
+      </p>
+      <div class="flow" aria-label="System flow">
+        <span>📷 Camera</span><i>→</i><span>📶 Wi-Fi / FTP</span><i>→</i>
+        <span>💻 Laptop Bridge</span><i>→</i><span>🌐 Website</span><i>→</i>
+        <span>🤳 Guest Selfie</span><i>→</i><span>⬇️ Download</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Photographer ================= -->
+    <section id="tab-photographer" class="tab-panel active">
+      <div id="studio-lock" class="card lock-card">
+        <h2>🔒 Photographer Studio</h2>
+        <p>Studio password-locked hai taaki FTP details guests ko na dikhein.</p>
+        <label>Studio password
+          <input id="studio-password" type="password" placeholder="Apna password dalo" autocomplete="current-password" />
+        </label>
+        <button id="unlock-btn" class="btn primary" type="button">Studio Kholo</button>
+        <p class="note">Demo lock hai — koi bhi 4+ character ka password chalega.
+          Real deployment me backend authentication lagao aur default password badlo (change-me).</p>
+      </div>
+
+      <div id="studio" class="hidden">
+        <div class="grid two">
+          <div class="card">
+            <h2>1. Wedding banao</h2>
+            <label>Dulha–Dulhan ka naam
+              <input id="wedding-name" type="text" placeholder="Jaise: Priya &amp; Arjun" />
+            </label>
+            <label>Shaadi ki date
+              <input id="wedding-date" type="date" />
+            </label>
+            <button id="create-wedding-btn" class="btn primary" type="button">Wedding Create Karo</button>
+            <div id="wedding-result" class="hidden">
+              <p><strong id="wedding-title"></strong></p>
+              <p>Guest code: <code id="wedding-code"></code></p>
+              <p>Guest link: <code id="wedding-link"></code></p>
+              <canvas id="qr-canvas" width="180" height="180" aria-label="QR code placeholder"></canvas>
+              <p class="note">Ye QR placeholder hai (demo). Real me guest link ka QR print karke
+                venue pe standee par lagao.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Photos upload karo</h2>
+            <p>Camera live ke alawa, yahan se bhi photos gallery me daal sakte ho.</p>
+            <label class="file-label">Photos chuno
+              <input id="photo-upload" type="file" accept="image/*" multiple />
+            </label>
+            <p class="note"><span id="photo-count">0</span> photos gallery me hain.</p>
+          </div>
+        </div>
+
+        <div class="card live-card">
+          <div class="live-head">
+            <h2>3. Live Camera — FTP</h2>
+            <label class="switch">
+              <input id="live-toggle" type="checkbox" />
+              <span class="slider"></span>
+              <span id="live-state">OFF</span>
+            </label>
+          </div>
+          <p>Camera → Wi-Fi/hotspot → <strong>laptop bridge</strong> → website gallery.
+            Achhe internet par photo lagbhag 30 second–1 minute me aa jati hai.</p>
+          <div id="ftp-details" class="ftp-grid hidden">
+            <div><span>FTP Server</span><code id="ftp-server">Bridge laptop ka IP</code></div>
+            <div><span>Username</span><code id="ftp-user">wedding-live</code></div>
+            <div><span>Password</span><code>••••••••</code></div>
+            <div><span>Port</span><code>2121</code></div>
+            <div><span>Folder</span><code>/live</code></div>
+            <div><span>Auto FTP Transfer</span><code>Camera me ON karo</code></div>
+          </div>
+          <p class="note">Password yahan masked hai. Real FTP password sirf studio ke andar
+            dikhao, kisi guest ko mat do. Bridge chalane ke steps README me hain
+            (<code>bridge/camera_bridge.py</code>).</p>
+          <ol class="steps">
+            <li>Laptop pe bridge chalao, laptop + camera ek hi hotspot/Wi-Fi par rakho.</li>
+            <li>Camera menu me FTP Function ON karke upar wali details dalo.</li>
+            <li>Auto FTP Transfer ON karke ek test photo bhejo.</li>
+            <li>Photo neeche gallery me “Camera live” badge ke saath dikhegi.</li>
+          </ol>
+          <button id="simulate-live-btn" class="btn" type="button">Demo: Ek live photo bhejo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Guest ================= -->
+    <section id="tab-guest" class="tab-panel">
+      <div id="live-banner" class="live-banner hidden">🔴 LIVE — Nayi photos aa rahi hain</div>
+      <div class="card">
+        <h2>Apni photos paaiye</h2>
+        <p>Venue pe QR scan karo, apni ek selfie lo — sirf tumhari photos dikhengi.</p>
+        <label>Wedding code
+          <input id="guest-code" type="text" placeholder="QR se mila code" />
+        </label>
+        <label class="file-label">Selfie lo / upload karo
+          <input id="selfie-upload" type="file" accept="image/*" capture="user" />
+        </label>
+        <img id="selfie-preview" class="selfie-preview hidden" alt="Tumhari selfie" />
+        <button id="match-btn" class="btn primary" type="button">Selfie Se Meri Photos Dhoondho</button>
+        <p id="match-status" class="note" role="status"></p>
+      </div>
+
+      <div id="guest-gallery-wrap" class="card hidden">
+        <h2 id="guest-gallery-title">Tumhari photos</h2>
+        <div id="guest-gallery" class="gallery"></div>
+        <button id="check-new-btn" class="btn" type="button">Meri nayi photos check karo</button>
+        <p class="note">Nayi live photos bina dobara selfie diye mil jayengi.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Gallery</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Wedding Photo Delivery · Camera → Laptop Bridge → Website → Guest</p>
+    <p class="note">Demo frontend hai. Real face recognition aur secure storage ke liye backend/API chahiye — README padho.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
